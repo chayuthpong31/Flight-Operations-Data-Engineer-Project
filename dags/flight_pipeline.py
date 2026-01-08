@@ -14,6 +14,7 @@ if str(AIRFLOW_HOME) not in sys.path:
 # Import task function
 from scripts.bronze_ingest import run_bronze_ingestion
 from scripts.silver_transform import run_silver_transform
+from scripts.gold_aggregate import run_gold_aggregate
 
 default_args = {
     "owner":"chayuthpong",
@@ -39,4 +40,9 @@ with DAG(
         python_callable = run_silver_transform
     )
 
-    bronze >> silver
+    gold = PythonOperator(
+        task_id = "gold_aggregate",
+        python_callable = run_gold_aggregate
+    )
+
+    bronze >> silver >> gold
