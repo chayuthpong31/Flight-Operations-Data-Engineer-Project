@@ -1,5 +1,6 @@
 .env
-/config
 /logs
 /plugins
 __pycache__
+.gitignore
+/data
