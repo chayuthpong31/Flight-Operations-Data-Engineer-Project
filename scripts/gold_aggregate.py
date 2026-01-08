@@ -18,4 +18,4 @@ def run_gold_aggregate(**context):
     gold_path = Path(silver_file.replace("silver","gold"))
 
     context["ti"].xcom_push(key="gold_file", value=str(gold_path))
-    agg_df.tocsv(gold_path, index=False)
+    agg_df.to_csv(gold_path, index=False)

@@ -26,7 +26,7 @@ def run_silver_transform(**context):
     df_raw = pd.DataFrame(raw["states"], columns=columns)
 
     # Select important columns
-    df = df_raw[["icao24", "origin_country", "velocity", "geo_altitude"]]
+    df = df_raw[["icao24", "origin_country", "velocity", "on_ground"]]
 
     output_file = silver_path / f"flights_silver_{execution_date}.csv"
     df.to_csv(output_file, index=False)
